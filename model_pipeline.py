@@ -14,13 +14,9 @@ from sklearn.linear_model import (
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error, r2_score
-
 import statsmodels.api as sm
 
-
-# -------------------------------------------------
 # Detect Retail Schema
-# -------------------------------------------------
 def detect_retail_columns(df):
 
     cols_lower = [c.lower() for c in df.columns]
@@ -33,10 +29,7 @@ def detect_retail_columns(df):
 
     return quantity_col, price_col, customer_col, invoice_col, date_col
 
-
-# -------------------------------------------------
 # RFM Feature Engineering
-# -------------------------------------------------
 def build_rfm_features(df):
 
     quantity_col, price_col, customer_col, invoice_col, date_col = detect_retail_columns(df)
@@ -70,9 +63,7 @@ def build_rfm_features(df):
     return rfm
 
 
-# -------------------------------------------------
 # Outlier Methods
-# -------------------------------------------------
 def apply_outlier_method(df, method):
 
     df = df.copy()
@@ -106,9 +97,7 @@ def apply_outlier_method(df, method):
     return df
 
 
-# -------------------------------------------------
 # Train Models
-# -------------------------------------------------
 def train_models(rfm_df, test_size=0.2, alpha=1.0, scaling="Standard"):
 
     X = rfm_df.drop(["CLV"], axis=1).select_dtypes(include=["number"])

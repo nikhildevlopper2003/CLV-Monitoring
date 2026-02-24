@@ -4,9 +4,7 @@ import matplotlib.pyplot as plt
 import statsmodels.api as sm
 from sklearn.utils import resample
 
-# -----------------------------------
 # Cook's Distance Outlier Detection
-# -----------------------------------
 def remove_influential_points(df, target_col):
 
     X = df.drop(target_col, axis=1)
@@ -24,9 +22,7 @@ def remove_influential_points(df, target_col):
     return df_clean
 
 
-# -----------------------------------
 # Bootstrap Coefficient Stability
-# -----------------------------------
 def bootstrap_coefficients(model_class, X, y, n_bootstrap=100):
 
     coefs = []
@@ -42,10 +38,7 @@ def bootstrap_coefficients(model_class, X, y, n_bootstrap=100):
 
     return np.array(coefs)
 
-
-# -----------------------------------
 # Coefficient Stability Plot
-# -----------------------------------
 def plot_coefficient_distribution(coefs, feature_names):
 
     fig, ax = plt.subplots(figsize=(10,5))

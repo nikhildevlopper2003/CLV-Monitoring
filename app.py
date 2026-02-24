@@ -1,34 +1,27 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-
 from model_pipeline import (
     build_rfm_features,
     train_models,
     apply_outlier_method
 )
 
-# -------------------------------------------------
+
 # Page Config
-# -------------------------------------------------
 st.set_page_config(layout="wide")
 st.title("Advanced CLV Modeling Lab")
 st.markdown("### RFM • Multiple Models • Robust Distance Methods • Cross Validation")
 
 
-# -------------------------------------------------
 # Session State Initialization
-# -------------------------------------------------
 if "model_results" not in st.session_state:
     st.session_state.model_results = None
 
 if "last_params" not in st.session_state:
     st.session_state.last_params = None
 
-
-# -------------------------------------------------
 # Sidebar Controls
-# -------------------------------------------------
 st.sidebar.header("Configuration")
 
 test_size = st.sidebar.slider("Test Size", 0.1, 0.4, 0.2)
@@ -52,36 +45,26 @@ current_params = (
 )
 
 
-# -------------------------------------------------
 # File Upload
-# -------------------------------------------------
 uploaded_file = st.file_uploader(
     "Upload Retail Dataset (CSV or Excel)",
     type=["csv", "xlsx"]
 )
 
-
-# -------------------------------------------------
 # Detect Parameter Change
-# -------------------------------------------------
 if st.session_state.last_params is None:
     params_changed = True
 else:
     params_changed = current_params != st.session_state.last_params
 
 
-# -------------------------------------------------
 # Run Button (enabled only when params changed)
-# -------------------------------------------------
 run_button = st.button(
-    "🔄 Run Modeling",
+    "Run Modeling",
     disabled=not params_changed
 )
 
-
-# -------------------------------------------------
 # Main Logic
-# -------------------------------------------------
 if uploaded_file:
 
     if uploaded_file.name.endswith(".csv"):
@@ -90,8 +73,6 @@ if uploaded_file:
         df = pd.read_excel(uploaded_file)
 
     st.subheader("Raw Data Preview")
-
-    # Fix Arrow serialization issues
     df_display = df.copy()
 
     for col in df_display.select_dtypes(include=["object"]).columns:
@@ -119,11 +100,9 @@ if uploaded_file:
             }
 
             st.session_state.last_params = current_params
-
-
-    # -------------------------------------------------
+  
     # Display Stored Results
-    # -------------------------------------------------
+    
     if st.session_state.model_results:
 
         results = st.session_state.model_results
